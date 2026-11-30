@@ -8,10 +8,14 @@ Marketplace of Claude plugins published by AmoebAI. The catalog is `.claude-plug
 
 ## Adding the marketplace
 
+In Claude Code:
+
 ```bash
 claude plugin marketplace add AmoebAI/amoeba-claude-plugin
 claude plugin install amoeba@amoebai
 ```
+
+In claude.ai, add this repository as a marketplace under Plugins and install **Amoeba AI**.
 
 ## This repository is public
 
