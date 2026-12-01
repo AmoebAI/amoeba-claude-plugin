@@ -1,12 +1,11 @@
 {
   "name": "amoeba",
   "displayName": "Amoeba AI",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Connects Claude to Amoeba AI and teaches it how to read an organization's departments, spaces and explorations, and how to hand over a department's Executive Brief.",
   "author": { "name": "AmoebAI", "url": "https://app.amoebai.com" },
   "homepage": "https://app.amoebai.com",
   "documentationUrl": "https://app.amoebai.com/docs/connect-claude",
-  "supportUrl": "mailto:support@amoeb.ai",
   "privacyPolicyUrl": "https://www.amoeb.ai/privacy-policy",
   "termsOfServiceUrl": "https://www.amoeb.ai/terms-conditions",
   "repository": "https://github.com/AmoebAI/amoeba-claude-plugin",
