@@ -1,7 +1,7 @@
 {
   "name": "amoeba",
   "displayName": "Amoeba AI",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Connects Claude to Amoeba AI and teaches it how to read an organization's departments, spaces and explorations, and how to hand over a department's Executive Brief.",
   "author": { "name": "AmoebAI", "url": "https://app.amoebai.com" },
   "homepage": "https://app.amoebai.com",
