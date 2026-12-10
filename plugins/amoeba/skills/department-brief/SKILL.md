@@ -22,7 +22,7 @@ If `get_department_brief` is not among the connector's tools, the connector was 
 
 ## What comes back
 
-`department.name` is the department. `brief.url` opens the report in Amoeba, where the PDF is. `brief.generatedAt` is when it was written. `brief.data` is the brief:
+`department` carries the department's `name`. In `brief`, `url` opens the report in Amoeba, `generatedAt` is when it was written, and `data` is the brief itself:
 
 | Field | What it holds |
 | --- | --- |
@@ -40,7 +40,7 @@ Read these as follows:
 - "Slipping" is the reader's word for `DECLINING`.
 - A null `trend` means the objective was not assessed, and its `points` are empty.
 - A Function can have no teams and a team no objectives. Show them as such.
-- `brief.window` can come back with null dates. Use `asOf` for the date.
+- `window` in the brief can come back with null dates. Use `asOf` for the date.
 - `period`, `detail`, `owner`, the single `space` of a measure or an item, and an objective's `objective` or any of its `points` can be missing or null. Leave that part of a line out, with its parentheses and its separator.
 - With no `previous`, say nothing about earlier briefs. It does not mean this is the first one.
 
@@ -51,7 +51,7 @@ Start with the 60-second view, under these labels and in this order:
 1. The verdict, as written, with no label.
 2. **What moved.** One line per measure: `label: from → to (period)`, then `good` or `bad`. With no measures, write that none moved in this period.
 3. **To approve.** One line per decision: `title (delegateTo, by due)`.
-4. A closing line with the `asOf` date, the counts and the link to the report. With a `previous`, add each count that changed since `previous.asOf`, as `slipping 2 → 3`.
+4. A closing line with the `asOf` date, the counts and where the report opens, from the brief's `url`. With a `previous`, add each count that changed since the `asOf` of `previous`, as `slipping 2 → 3`.
 
 Then say in one line what else the brief holds, and show it only on request:
 
@@ -65,14 +65,14 @@ Keep to these rules:
 - Answer in the user's language. Names and numbers stay exactly as they are.
 - Write `asOf` and `due` as a short date, such as "Nov 26". Leave `period` as it comes.
 - The brief is a snapshot as of `asOf`. A space can show a different trend today. When the user asks about now, check with `get_space` or `get_department` and give both dates.
-- An existing brief is regenerated in Amoeba from its report page, at `brief.url`. A first one is created from the department's Reports tab. Neither can be done from here.
+- An existing brief is regenerated in Amoeba from its report page, the one the brief's `url` opens. A first one is created from the department's Reports tab. Neither can be done from here.
 
 ## As text for Slack
 
 When the user wants to paste the brief into Slack, give this in a code block. Leave out "What moved" when there are no measures, and the "Since" line when there is no `previous` or no count changed.
 
 ```
-*<department.name> Executive Brief* (as of <asOf>)
+*<department name> Executive Brief* (as of <asOf>)
 <verdict>
 
 *What moved*
@@ -82,8 +82,8 @@ When the user wants to paste the brief into Slack, give this in a code block. Le
 • <title> (<delegateTo>, by <due>)
 
 <progressing> progressing, <stable> stable, <slipping> slipping
-Since <previous.asOf>: <count> <before> → <after>
-<brief.url>
+Since <asOf of previous>: <count> <before> → <after>
+<url of the report>
 ```
 
 ## As a checklist
