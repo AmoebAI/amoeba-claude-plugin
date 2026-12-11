@@ -71,27 +71,23 @@ Keep to these rules:
 
 When the user wants to paste the brief into Slack, give this in a code block. Leave out "What moved" when there are no measures, and the "Since" line when there is no `previous` or no count changed.
 
-```
-*<department name> Executive Brief* (as of <asOf>)
-<verdict>
-
-*What moved*
-• <label>: <from> → <to> (<period>), <good or bad>
-
-*To approve*
-• <title> (<delegateTo>, by <due>)
-
-<progressing> progressing, <stable> stable, <slipping> slipping
-Since <asOf of previous>: <count> <before> → <after>
-<url of the report>
-```
+> *<department name> Executive Brief* (as of <asOf>)
+> <verdict>
+>
+> *What moved*
+> • <label>: <from> → <to> (<period>), <good or bad>
+>
+> *To approve*
+> • <title> (<delegateTo>, by <due>)
+>
+> <progressing> progressing, <stable> stable, <slipping> slipping
+> Since <asOf of previous>: <count> <before> → <after>
+> <url of the report>
 
 ## As a checklist
 
 When the user wants the list of changes, give this in a code block, one group per Function. An item with no `owner` is the `do` alone:
 
-```
-<function>
-- [ ] ★ <do> (<owner>)
-- [ ] <do> (<owner>)
-```
+> <function>
+> - [ ] ★ <do> (<owner>)
+> - [ ] <do> (<owner>)
